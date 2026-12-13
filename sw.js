@@ -1,7 +1,9 @@
-const CACHE_NAME = "question-marks-shell-v1";
+const CACHE_NAME = "question-marks-shell-v2";
 const CORE_FILES = [
   "./",
   "./index.html",
+  "./styles.css",
+  "./app.js",
   "./404.html",
   "./offline.html",
   "./privacy.html",
