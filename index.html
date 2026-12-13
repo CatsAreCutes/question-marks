@@ -8,17 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>????? — Question Marks</title>
-<style>
-:root{color-scheme:dark;--bg:#10101b;--panel:#1a1a2a;--ink:#f5f2ff;--muted:#a9a5bd;--glow:#a78bfa;--pink:#fb7185;--line:#ffffff1c}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 15% 10%,#45306a66,transparent 38%),radial-gradient(ellipse at 90% 80%,#173e5866,transparent 35%),var(--bg);display:grid;place-items:center;padding:24px;overflow-x:hidden}
-main{width:min(720px,100%);position:relative}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:18px}.badge{border:1px solid var(--line);border-radius:99px;padding:8px 12px}
-h1{font-size:clamp(3.5rem,13vw,7rem);line-height:.85;letter-spacing:-.09em;margin:0 0 14px;text-align:center;background:linear-gradient(110deg,#fff,#c4b5fd 48%,#fda4af);color:transparent;background-clip:text}
-.sub{text-align:center;color:var(--muted);margin:0 0 30px}.card{background:linear-gradient(145deg,#ffffff0c,#ffffff04);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 24px 80px #0005;backdrop-filter:blur(12px)}
-label{display:block;font-size:.9rem;color:#d6d1e8;margin:0 0 10px}textarea{width:100%;min-height:110px;resize:vertical;background:#0c0c16;border:1px solid #ffffff20;border-radius:15px;padding:16px;color:var(--ink);font:inherit;outline:none;transition:.2s}textarea:focus{border-color:var(--glow);box-shadow:0 0 0 3px #a78bfa22}textarea::placeholder{color:#77738b}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:13px;padding:13px 18px;font:700 1rem inherit;font-weight:750;cursor:pointer;transition:transform .15s,filter .15s}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:active{transform:translateY(0)}.go{flex:1;background:linear-gradient(110deg,#a78bfa,#f472b6);color:#171321}.shuffle{background:#ffffff12;color:var(--ink);border:1px solid var(--line)}
-.output{margin-top:18px;min-height:150px;border:1px dashed #a78bfa66;border-radius:17px;padding:20px;background:#0c0c1680;display:flex;flex-direction:column;justify-content:center;gap:10px}.output small{color:var(--glow);letter-spacing:.13em;text-transform:uppercase;font-size:.72rem}.answer{font-size:clamp(1.2rem,3.7vw,1.75rem);line-height:1.35;overflow-wrap:anywhere}.empty{color:#77738b;text-align:center}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:var(--muted);font-size:.8rem}.copy{padding:8px 12px;font-size:.8rem;background:#ffffff10;color:var(--ink);border:1px solid var(--line)}.spark{position:fixed;pointer-events:none;opacity:.5;font-size:20px;animation:float 8s ease-in-out infinite}.s1{top:12%;left:8%}.s2{top:70%;right:8%;animation-delay:-3s}.s3{top:30%;right:15%;animation-delay:-5s}@keyframes float{50%{transform:translateY(-18px) rotate(18deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.site-footer{display:flex;justify-content:center;gap:10px;align-items:center;margin:18px 0 0;color:var(--muted);font-size:.8rem}.site-footer a{color:#c4b5fd;text-decoration:none}.site-footer a:hover{text-decoration:underline}
-</style>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div class="spark s1">✳</div><div class="spark s2">✦</div><div class="spark s3">?</div>
@@ -34,42 +24,6 @@ label{display:block;font-size:.9rem;color:#d6d1e8;margin:0 0 10px}textarea{width
   <div class="bottom"><span id="count">0 / 500</span><button class="copy" id="copy" type="button" disabled>Copy answer</button></div>
  </section>
 </main>
-<script>
-const answers=[
-"Probably. But only on Tuesdays, and only if nobody makes it awkward.",
-"The answer is hiding behind the nearest perfectly ordinary object.",
-"Ask again, but this time imagine the question wearing a tiny hat.",
-"Absolutely not. The committee of confused pigeons has spoken.",
-"Yes, in a way that will make sense approximately three dreams from now.",
-"That depends. Is there a suspiciously confident frog involved?",
-"Somewhere, a calculator just sighed. I think that's your answer.",
-"The universe has put this question in its pocket for later.",
-"Maybe! The evidence is a crayon drawing and one very convincing potato.",
-"An excellent question. Unfortunately, the answer has gone on vacation.",
-"Try turning the idea upside down. It might be right-side up there.",
-"42. Not because it explains anything. It just looked ready.",
-"The tiny door is unlocked. Whether you should open it is another question.",
-"Yes, but the plot twist arrives before the explanation.",
-"No one knows. Not even the person who invented knowing.",
-"Three invisible raccoons voted yes. One abstained.",
-"Your question has been accepted by the Department of Peculiar Possibilities.",
-"Wait. Listen. Somewhere, a very small bell just rang.",
-"That is classified information. The password is probably waffles.",
-"Nothing happens. Then everything happens. Then someone asks what happened."
-];
-const examples=["Would a jellyfish enjoy a trampoline?","Can a shadow get lost?","What is the moon thinking about?","Could a sandwich have a secret identity?","Why do socks disappear?"];
-const question=document.querySelector("#question"),result=document.querySelector("#result"),copy=document.querySelector("#copy"),count=document.querySelector("#count");
-let last="";
-function choose(list,previous){let pool=list.filter(x=>x!==previous);return pool[Math.floor(Math.random()*pool.length)]}
-function generate(){const q=question.value.trim();if(!q){question.focus();question.placeholder="Psst... give the machine a question first.";return}const answer=choose(answers,last);last=answer;result.className="answer";result.textContent=answer;copy.disabled=false;result.parentElement.animate?.([{opacity:.25,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:260,easing:"ease-out"});}
-document.querySelector("#generate").addEventListener("click",generate);
-document.querySelector("#surprise").addEventListener("click",()=>{question.value=choose(examples,question.value);count.textContent=question.value.length+" / 500";generate()});
-question.addEventListener("input",()=>count.textContent=question.value.length+" / 500");
-question.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))generate()});
-copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(result.textContent);copy.textContent="Copied!";setTimeout(()=>copy.textContent="Copy answer",1200)}catch{copy.textContent="Select the answer to copy";}});
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-}
-</script>
+<script src="./app.js" defer></script>
 </body>
 </html>
