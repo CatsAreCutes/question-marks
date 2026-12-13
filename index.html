@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10101b">
+<meta name="description" content="A tiny offline-friendly machine for unexpected answers to curious questions.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>????? — Question Marks</title>
 <style>
 :root{color-scheme:dark;--bg:#10101b;--panel:#1a1a2a;--ink:#f5f2ff;--muted:#a9a5bd;--glow:#a78bfa;--pink:#fb7185;--line:#ffffff1c}
@@ -14,6 +17,7 @@ h1{font-size:clamp(3.5rem,13vw,7rem);line-height:.85;letter-spacing:-.09em;margi
 label{display:block;font-size:.9rem;color:#d6d1e8;margin:0 0 10px}textarea{width:100%;min-height:110px;resize:vertical;background:#0c0c16;border:1px solid #ffffff20;border-radius:15px;padding:16px;color:var(--ink);font:inherit;outline:none;transition:.2s}textarea:focus{border-color:var(--glow);box-shadow:0 0 0 3px #a78bfa22}textarea::placeholder{color:#77738b}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:13px;padding:13px 18px;font:700 1rem inherit;font-weight:750;cursor:pointer;transition:transform .15s,filter .15s}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:active{transform:translateY(0)}.go{flex:1;background:linear-gradient(110deg,#a78bfa,#f472b6);color:#171321}.shuffle{background:#ffffff12;color:var(--ink);border:1px solid var(--line)}
 .output{margin-top:18px;min-height:150px;border:1px dashed #a78bfa66;border-radius:17px;padding:20px;background:#0c0c1680;display:flex;flex-direction:column;justify-content:center;gap:10px}.output small{color:var(--glow);letter-spacing:.13em;text-transform:uppercase;font-size:.72rem}.answer{font-size:clamp(1.2rem,3.7vw,1.75rem);line-height:1.35;overflow-wrap:anywhere}.empty{color:#77738b;text-align:center}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:var(--muted);font-size:.8rem}.copy{padding:8px 12px;font-size:.8rem;background:#ffffff10;color:var(--ink);border:1px solid var(--line)}.spark{position:fixed;pointer-events:none;opacity:.5;font-size:20px;animation:float 8s ease-in-out infinite}.s1{top:12%;left:8%}.s2{top:70%;right:8%;animation-delay:-3s}.s3{top:30%;right:15%;animation-delay:-5s}@keyframes float{50%{transform:translateY(-18px) rotate(18deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.site-footer{display:flex;justify-content:center;gap:10px;align-items:center;margin:18px 0 0;color:var(--muted);font-size:.8rem}.site-footer a{color:#c4b5fd;text-decoration:none}.site-footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -63,6 +67,9 @@ document.querySelector("#surprise").addEventListener("click",()=>{question.value
 question.addEventListener("input",()=>count.textContent=question.value.length+" / 500");
 question.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))generate()});
 copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(result.textContent);copy.textContent="Copied!";setTimeout(()=>copy.textContent="Copy answer",1200)}catch{copy.textContent="Select the answer to copy";}});
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
