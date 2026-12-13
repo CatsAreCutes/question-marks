@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Question Marks",
+  "short_name": "?????",
+  "description": "A tiny machine for unexpected answers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10101b",
+  "theme_color": "#10101b",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
